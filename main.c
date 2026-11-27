@@ -49,7 +49,6 @@ int main()
     int random_num = (rand() % max_number) + 1;
     int guessed_number = 0;
     int attemps_count = 0; 
-    int guess_difference = 0;
 
     printf("\nGuess a number between (1 - %d): ", max_number);
     scanf(" %d", &guessed_number);
@@ -61,22 +60,12 @@ int main()
             continue;
         }
 
-        if((random_num - guessed_number)* 100 > 40 * (max_number) ){
-            printf("Way off!! Try a higher number: ");
-            scanf(" %d", &guessed_number);
-            attemps_count++;
-        }else if ((random_num - guessed_number)* 100 < 40 * (max_number) )
+        if (guessed_number > random_num)
         {
-            printf("Wayy off!! Try a lower number: ");
+            printf("Try a lower number: ");
             scanf(" %d", &guessed_number);
             attemps_count++;
-        }else if (guessed_number > random_num)
-        {
-            printf("Try a higher number: ");
-            scanf(" %d", &guessed_number);
-            attemps_count++;
-        } 
-        else if (guessed_number < random_num)
+        } else if (guessed_number < random_num)
         {
             printf("Try a higher number: ");
             scanf(" %d", &guessed_number);
