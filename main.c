@@ -59,17 +59,16 @@ int main()
             scanf(" %d", &guessed_number);
             continue;
         }
+attemps_count++;
 
         if (guessed_number > random_num)
         {
             printf("Try a lower number: ");
             scanf(" %d", &guessed_number);
-            attemps_count++;
         } else if (guessed_number < random_num)
         {
             printf("Try a higher number: ");
             scanf(" %d", &guessed_number);
-            attemps_count++;
         } else if(guessed_number == random_num){
             printf("\nHurrayy, You won in %d attemtps!!\n", attemps_count);
             printf("The number was %d", random_num);
