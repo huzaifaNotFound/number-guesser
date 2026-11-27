@@ -9,38 +9,38 @@ int main()
     printf("____________________\n\n");
 
     int difficulty = 0;
-    printf("Select a difficulty level (0 = Easy, 1 = Medium, 2 = Hard): ");
+    printf("Select a difficulty level (1 = Easy, 2 = Medium, 3 = Hard): ");
 
     while (1)
     {
         if (scanf("%d", &difficulty) != 1)
         {
             while (getchar() != '\n');
-            printf("Invalid input! Enter 0(Easy), 1(Medium), or 2(Hard): ");
+            printf("Invalid input! Enter 1(Easy), 2(Medium), or 3(Hard): ");
             continue;
         }
 
-        if (difficulty >= 0 && difficulty <= 2)
+        if (difficulty >= 1 && difficulty <= 3)
         {
             break;
         }
 
-        printf("Invalid difficulty! Enter 0(Easy), 1(Medium), or 2(Hard): ");
+        printf("Invalid difficulty! Enter 1(Easy), 2(Medium), or 3(Hard): ");
     }
 
     srand(time(NULL));
 
     int max_number = 0;
 
-    if (difficulty == 0)
+    if (difficulty == 1)
     {
         max_number = 10;
     }
-    else if (difficulty == 1)
+    else if (difficulty == 2)
     {
         max_number = 100;
     }
-    else if (difficulty == 2)
+    else if (difficulty == 3)
     {
         max_number = 1000;
     };
@@ -63,17 +63,15 @@ int main()
         if (guessed_number > random_num)
         {
             while(getchar() != '\n');
-            printf("Try a lower number");
-            printf("\nGuess a number between (1 - %d): ", max_number);
+            printf("Try a lower number: ");
             scanf("%d", &guessed_number);
         } else if (guessed_number < random_num)
         {
             while(getchar() != '\n');
-            printf("Try a higher number");
-            printf("\nGuess a number between (1 - %d): ", max_number);
+            printf("Try a higher number: ");
             scanf("%d", &guessed_number);
         } else if(guessed_number == random_num){
-            printf("Hurrayy, You won!!\n");
+            printf("\nHurrayy, You won!!\n");
             printf("The number was %d", random_num);
             break;
         };
