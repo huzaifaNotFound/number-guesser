@@ -13,9 +13,8 @@ int main()
 
     while (1)
     {
-        if (scanf("%d", &difficulty) != 1)
+        if (scanf(" %d", &difficulty) != 1)
         {
-            while (getchar() != '\n');
             printf("Invalid input! Enter 1(Easy), 2(Medium), or 3(Hard): ");
             continue;
         }
@@ -48,28 +47,24 @@ int main()
     int random_num = (rand() % max_number) + 1;
     int guessed_number = 0;
 
-    while(getchar() != '\n');
     printf("\nGuess a number between (1 - %d): ", max_number);
-    scanf("%d", &guessed_number);
+    scanf(" %d", &guessed_number);
 
     while(1){
         if (guessed_number < 1 || guessed_number > max_number) {
-            while (getchar() != '\n');   
             printf("Invalid input! Enter a number between 1 and %d: ", max_number);
-            scanf("%d", &guessed_number);
+            scanf(" %d", &guessed_number);
             continue;
         }
 
         if (guessed_number > random_num)
         {
-            while(getchar() != '\n');
             printf("Try a lower number: ");
-            scanf("%d", &guessed_number);
+            scanf(" %d", &guessed_number);
         } else if (guessed_number < random_num)
         {
-            while(getchar() != '\n');
             printf("Try a higher number: ");
-            scanf("%d", &guessed_number);
+            scanf(" %d", &guessed_number);
         } else if(guessed_number == random_num){
             printf("\nHurrayy, You won!!\n");
             printf("The number was %d", random_num);
